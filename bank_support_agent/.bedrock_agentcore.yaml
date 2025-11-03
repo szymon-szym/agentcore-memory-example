@@ -1,0 +1,51 @@
+default_agent: bank_customer_service
+agents:
+  bank_customer_service:
+    name: bank_customer_service
+    entrypoint: /home/szymon/projects/agent/bank_support_agent/main.py
+    platform: linux/arm64
+    container_runtime: docker
+    source_path: /home/szymon/projects/agent/bank_support_agent
+    aws:
+      execution_role: arn:aws:iam::765444088049:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-084d331e18
+      execution_role_auto_create: false
+      account: '765444088049'
+      region: us-east-1
+      ecr_repository: 765444088049.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-bank_customer_service
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: bank_customer_service-ecmel09IrS
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:765444088049:runtime/bank_customer_service-ecmel09IrS
+      agent_session_id: 9ff776b2-df53-4533-9996-d485189769c9
+    codebuild:
+      project_name: bedrock-agentcore-bank_customer_service-builder
+      execution_role: arn:aws:iam::765444088049:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-084d331e18
+      source_bucket: bedrock-agentcore-codebuild-sources-765444088049-us-east-1
+    memory:
+      mode: STM_AND_LTM
+      memory_id: bank_customer_service_mem-Rg0qjt7B2B
+      memory_arn: arn:aws:bedrock-agentcore:us-east-1:765444088049:memory/bank_customer_service_mem-Rg0qjt7B2B
+      memory_name: bank_customer_service_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: true
+    authorizer_configuration:
+      customJWTAuthorizer:
+        discoveryUrl: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_olDXtpOeU/.well-known/openid-configuration
+        allowedClients:
+        - 7mc4tv617ena7bb0i3ri15u1nr
+    request_header_configuration:
+      requestHeaderAllowlist:
+      - X-Amzn-Bedrock-AgentCore-Runtime-Custom-ActorId
+      - Authorization
+    oauth_configuration: null

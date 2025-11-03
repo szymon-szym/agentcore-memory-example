@@ -1,0 +1,27 @@
+meta {
+  name: invoke_local
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/invocations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  X-Amzn-Bedrock-AgentCore-Runtime-Custom-ActorId: user_tech
+  X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: bdbef616-d4b4-49f3-8ff7-40f0ae776396
+}
+
+auth:bearer {
+  token: {{JWT_TOKEN}}
+}
+
+body:json {
+  {
+    "prompt": "hello"
+  }
+}

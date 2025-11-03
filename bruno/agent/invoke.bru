@@ -1,0 +1,31 @@
+meta {
+  name: invoke
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A765444088049%3Aruntime%2Fbank_customer_service-ecmel09IrS/invocations?qualifier=DEFAULT
+  body: json
+  auth: bearer
+}
+
+params:query {
+  qualifier: DEFAULT
+}
+
+headers {
+  Content-Type: application/json
+  X-Amzn-Bedrock-AgentCore-Runtime-Custom-ActorId: user_tech
+  X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: 9407afab-6dae-4f1d-b66d-ec09f436b442
+}
+
+auth:bearer {
+  token: {{JWT_TOKEN}}
+}
+
+body:json {
+  {
+    "prompt": "hello"
+  }
+}
